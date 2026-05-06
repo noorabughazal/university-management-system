@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="681.0" prefWidth="1151.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="finalproject.StudentCoursesController">
+    <Label layoutX="320.0" layoutY="21.0" prefHeight="66.0" prefWidth="512.0" text="Student's Courses">
+        <font>
+            <Font name="Broadway" size="52.0" />
+        </font>
+    </Label>
+   <TableView fx:id="tableView" layoutX="190.0" layoutY="176.0" prefHeight="497.0" prefWidth="772.0">
+     <columns>
+       <TableColumn fx:id="student_number_col" prefWidth="144.0" text="Student Number" />
+       <TableColumn fx:id="student_name_col" prefWidth="183.0" text="Student Name" />
+         <TableColumn fx:id="course_col" prefWidth="301.0" text="Course" />
+         <TableColumn fx:id="status_col" prefWidth="143.0" text="Status" />
+     </columns>
+   </TableView>
+   <Button layoutX="159.0" layoutY="95.0" mnemonicParsing="false" onAction="#getStudentsAndCourses" prefHeight="66.0" prefWidth="325.0" text="Show Students And Courses">
+      <font>
+         <Font size="23.0" />
+      </font>
+   </Button>
+   <Button layoutX="499.0" layoutY="95.0" mnemonicParsing="false" onAction="#addStudent" prefHeight="66.0" prefWidth="269.0" text="Add Course To Student">
+      <font>
+         <Font size="23.0" />
+      </font>
+   </Button>
+   <Button layoutX="797.0" layoutY="95.0" mnemonicParsing="false" onAction="#updateStudent" prefHeight="66.0" prefWidth="196.0" text="Update Student">
+      <font>
+         <Font size="23.0" />
+      </font>
+   </Button>
+   <Pane fx:id="linkPane" layoutX="122.0" layoutY="202.0" prefHeight="358.0" prefWidth="908.0" visible="false">
+      <children>
+         <Label layoutX="30.0" layoutY="81.0" prefHeight="43.0" prefWidth="178.0" text="Student Number">
+            <font>
+               <Font size="21.0" />
+            </font>
+         </Label>
+         <TextField fx:id="student_number_txt" layoutX="208.0" layoutY="81.0" prefHeight="43.0" prefWidth="242.0" />
+         <Label layoutX="461.0" layoutY="81.0" prefHeight="43.0" prefWidth="178.0" text="Course Code">
+            <font>
+               <Font size="21.0" />
+            </font>
+         </Label>
+         <TextField fx:id="code_txt" layoutX="639.0" layoutY="81.0" prefHeight="43.0" prefWidth="242.0" />
+         <Button layoutX="346.0" layoutY="238.0" mnemonicParsing="false" onAction="#linkStudentWithCourse" prefHeight="58.0" prefWidth="209.0" style="-fx-background-color: #3b9a36;" text="Link" textFill="WHITE">
+            <font>
+               <Font size="26.0" />
+            </font>
+         </Button>
+         <RadioButton fx:id="registered_radio" layoutX="278.0" layoutY="158.0" mnemonicParsing="false" prefHeight="43.0" prefWidth="136.0" selected="true" text="Registered" toggleGroup="$radioSelect">
+            <font>
+               <Font size="21.0" />
+            </font>
+            <toggleGroup>
+               <ToggleGroup fx:id="radioSelect" />
+            </toggleGroup>
+         </RadioButton>
+         <RadioButton fx:id="withdrawn_radio" layoutX="461.0" layoutY="158.0" mnemonicParsing="false" prefHeight="43.0" prefWidth="145.0" text="Withdrawn" toggleGroup="$radioSelect">
+            <font>
+               <Font size="21.0" />
+            </font>
+         </RadioButton>
+      </children>
+   </Pane>
+   <Pane fx:id="updatePane" layoutX="122.0" layoutY="202.0" prefHeight="358.0" prefWidth="908.0" visible="false">
+      <children>
+         <Label layoutX="30.0" layoutY="81.0" prefHeight="43.0" prefWidth="178.0" text="Student Number">
+            <font>
+               <Font size="21.0" />
+            </font>
+         </Label>
+         <TextField fx:id="student_number_txt_update" layoutX="208.0" layoutY="81.0" prefHeight="43.0" prefWidth="242.0" />
+         <Label layoutX="461.0" layoutY="81.0" prefHeight="43.0" prefWidth="178.0" text="Course Code">
+            <font>
+               <Font size="21.0" />
+            </font>
+         </Label>
+         <TextField fx:id="code_txt_update" layoutX="639.0" layoutY="81.0" prefHeight="43.0" prefWidth="242.0" />
+         <Button layoutX="346.0" layoutY="238.0" mnemonicParsing="false" onAction="#updateStudentWithCourse" prefHeight="58.0" prefWidth="209.0" style="-fx-background-color: #3b9a36;" text="Update" textFill="WHITE">
+            <font>
+               <Font size="26.0" />
+            </font>
+         </Button>
+         <RadioButton fx:id="registered_radio_update" layoutX="278.0" layoutY="158.0" mnemonicParsing="false" prefHeight="43.0" prefWidth="136.0" selected="true" text="Registered" toggleGroup="$radioSelect_update">
+            <font>
+               <Font size="21.0" />
+            </font>
+            <toggleGroup>
+               <ToggleGroup fx:id="radioSelect_update" />
+            </toggleGroup>
+         </RadioButton>
+         <RadioButton fx:id="withdrawn_radio_update" layoutX="461.0" layoutY="158.0" mnemonicParsing="false" prefHeight="43.0" prefWidth="145.0" text="Withdrawn" toggleGroup="$radioSelect_update">
+            <font>
+               <Font size="21.0" />
+            </font>
+         </RadioButton>
+      </children>
+   </Pane>
+</AnchorPane>
